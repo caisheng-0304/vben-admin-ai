@@ -13,6 +13,7 @@
 | 路由、菜单、认证、Pinia 和局部状态 | [路由、权限与状态规则](rules/routing-permission.md) · [现有权限指南](src/guide/in-depth/access.md) |
 | 单测、E2E、CI 及验证范围 | [测试与验证规则](rules/testing.md) · [现有单测指南](src/guide/project/test.md) |
 | 新功能和缺陷修复 | [feature-dev](../.agents/skills/feature-dev/SKILL.md) · [bug-fix](../.agents/skills/bug-fix/SKILL.md) |
+| PRD 审查与规格草稿 | [prd-review](../.agents/skills/prd-review/SKILL.md) |
 
 本仓库未发现单独的功能 SPEC、ADR 或迭代交付记录。相关文档随实际需求、决策或交付建立后，再加入本页。Vben 版本历史可查阅 [现有更新日志](src/guide/introduction/changelog.md)。
 

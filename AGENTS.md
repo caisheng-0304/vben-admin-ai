@@ -20,4 +20,5 @@
 - 项目知识见 [文档导航](docs/index.md) 和 [命名、目录和类型约定](docs/wiki/conventions.md)。
 - 技术规则按任务阅读。[前端与组件](docs/rules/frontend.md) · [API](docs/rules/api.md) · [路由、权限与状态](docs/rules/routing-permission.md)
 - 新功能和缺陷修复使用仓库内的项目技能。[feature-dev](.agents/skills/feature-dev/SKILL.md) · [bug-fix](.agents/skills/bug-fix/SKILL.md)
+- 审查 PRD 时使用共享技能。[prd-review](.agents/skills/prd-review/SKILL.md)
 - 审查任务沿用客户端已安装的 `code-review` 技能（如可用），结合本仓库规则检查实际差异及调用链。
