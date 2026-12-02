@@ -47,6 +47,8 @@ Vue Vben Admin 是 Vue Vben Admin 的升级版本。作为一个免费开源的�
 
 [文档地址](https://doc.vben.pro/)
 
+在本仓库开发时，请查阅 [AI 协作规范](AGENTS.md) 和 [项目知识库](docs/index.md)。
+
 ## 安装使用
 
 - 获取项目代码

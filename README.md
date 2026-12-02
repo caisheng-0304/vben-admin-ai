@@ -47,6 +47,8 @@ Open the project in Gitpod (free online dev environment for GitHub) and start co
 
 [Document](https://doc.vben.pro/)
 
+For work in this repository, see the [AI collaboration rules](AGENTS.md) and [project knowledge base](docs/index.md).
+
 ## Install and use
 
 - Get the project code
