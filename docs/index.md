@@ -5,6 +5,7 @@
 | 想查什么 | 从哪里开始 |
 | --- | --- |
 | AI 全局约定、工作流、文档职责 | [AGENTS.md](../AGENTS.md) · [AI 开发工作流](ai-workflow.md) |
+| 团队成员从 PRD 到交付的操作步骤 | [AI 开发工作流操作指南](ai-workflow-guide.md) |
 | 版本、应用启动及模块依赖 | [架构](wiki/architecture.md) |
 | 功能、示例、源码与现有测试 | [代码地图](wiki/code-map.md) |
 | 路径、命名、类型、工程配置 | [长期约定](wiki/conventions.md) · [原有工程规范指南](src/guide/project/standard.md) |
@@ -16,6 +17,7 @@
 | 单测、E2E、CI 及验证范围 | [测试与验证规则](rules/testing.md) · [现有单测指南](src/guide/project/test.md) |
 | 新功能和缺陷修复 | [feature-dev](../.agents/skills/feature-dev/SKILL.md) · [bug-fix](../.agents/skills/bug-fix/SKILL.md) |
 | PRD 审查与规格草稿 | [prd-review](../.agents/skills/prd-review/SKILL.md) |
+| 从 PRD 到验收与发布交接 | [delivery-loop 技能和模板](../.agents/skills/delivery-loop/SKILL.md) · [实施计划](features/delivery-loop/plan.md) · [公告示例试跑](features/delivery-loop/verification.md) |
 
 新增长期资料或交付记录时，在本页添加对应入口。Vben 版本历史可查阅 [现有更新日志](src/guide/introduction/changelog.md)。
 
