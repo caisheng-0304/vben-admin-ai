@@ -15,6 +15,30 @@ const routes: RouteRecordRaw[] = [
     name: 'Examples',
     path: '/examples',
     children: [
+      ...(import.meta.env.DEV
+        ? [
+            {
+              name: 'DesignSystemListExample',
+              path: '/examples/design-system',
+              component: () =>
+                import('#/views/examples/design-system/index.vue'),
+              meta: {
+                icon: 'lucide:clipboard-list',
+                title: $t('examples.designSystem.list'),
+              },
+            },
+            {
+              name: 'DesignSystemFormExample',
+              path: '/examples/design-system/new',
+              component: () =>
+                import('#/views/examples/design-system/form.vue'),
+              meta: {
+                hideInMenu: true,
+                title: $t('examples.designSystem.form'),
+              },
+            },
+          ]
+        : []),
       {
         name: 'FormExample',
         path: '/examples/form',

@@ -1,5 +1,9 @@
 {
   "title": "Examples",
+  "designSystem": {
+    "list": "Design System Pilot",
+    "form": "New Product"
+  },
   "modal": {
     "title": "Modal"
   },

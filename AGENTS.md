@@ -19,6 +19,7 @@
 
 - 项目知识见 [文档导航](docs/index.md) 和 [命名、目录和类型约定](docs/wiki/conventions.md)。
 - 技术规则按任务阅读。[前端与组件](docs/rules/frontend.md) · [API](docs/rules/api.md) · [路由、权限与状态](docs/rules/routing-permission.md)
+- 设计页面或组件时，遵循 [Design Tokens](docs/rules/design-tokens.md)、[页面布局](docs/rules/page-patterns.md) 和 [组件选型](docs/rules/component-usage.md)。优先使用目标应用适配和语义样式，并按 [验证规则](docs/rules/testing.md) 检查真实页面。按任务读取 [视觉设计](.agents/skills/frontend-design/SKILL.md)、[组件开发](.agents/skills/component-development/SKILL.md) 或 [页面开发](.agents/skills/page-development/SKILL.md) 技能。若客户端未自动发现技能，直接打开对应文件。
 - 新功能和缺陷修复使用仓库内的项目技能。[feature-dev](.agents/skills/feature-dev/SKILL.md) · [bug-fix](.agents/skills/bug-fix/SKILL.md)
 - 审查 PRD 时使用共享技能。[prd-review](.agents/skills/prd-review/SKILL.md)
 - 审查任务沿用客户端已安装的 `code-review` 技能（如可用），结合本仓库规则检查实际差异及调用链。

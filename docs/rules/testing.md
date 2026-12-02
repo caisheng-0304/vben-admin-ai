@@ -30,3 +30,13 @@
 | 权限、核心业务、公共组件等高风险改动 | 按实际风险安排类型检查、Lint、构建和关键 E2E，确认覆盖变化的边界及使用方。 |
 
 记录命令或人工步骤、范围和结果。明确区分通过、失败、未执行、阻塞。已通过且对应代码未变化的检查无需重复。依赖、浏览器或环境缺失时如实说明验证缺口。
+
+## Design System 试点
+
+从仓库根目录运行 `pnpm run dev:play`，使用本地 Nitro Mock，在 Playground 的「示例 → 设计规范试点」打开商品目录。新增商品打开独立表单，表格行内的查看动作打开详情抽屉。Mock 记录在当前服务进程内，重启后恢复初始数据。试点路由仅在开发模式注册。Playwright 的默认 CI 预览模式跳过这组试点，功能和截图用例通过本地开发服务执行。[试点页面](../../playground/src/views/examples/design-system/index.vue) · [Mock 接口](../../apps/backend-mock/api/design-system/products.ts)
+
+- 使用 `pnpm exec eslint <相关文件>`、`pnpm exec stylelint --allow-empty-input <相关样式或 Vue 文件>` 和 `pnpm --filter @vben/playground run typecheck` 检查受影响范围。试点 ESLint 要求从 `#/adapter/form` 使用表单 Hook，Stylelint 拒绝试点样式中的十六进制颜色。模板类、颜色语义、组件选型及交互由评审和浏览器检查。
+- 使用 `pnpm --filter @vben/playground exec playwright install chromium --only-shell` 安装锁定版本的浏览器。运行 `pnpm --filter @vben/playground run test:e2e __tests__/e2e/design-system.spec.ts --workers=1`。用例使用真实 Mock 登录，并为商品接口提供固定响应，以重现成功、失败和空态。Auth 登录界面保留其独立用例。
+- 以宽屏 1440 × 900 和窄屏 390 × 844 查看布局，核对主题、焦点、遮罩、关闭与重试。三张截图覆盖暗色列表、亮色窄屏表单失败、暗色详情抽屉。截图基线在 macOS 15.6.1 arm64 和 Chromium 131.0.6778.33 生成，其他平台仍运行功能断言。固定视口、语言、时区、数据和字体环境，确认截图差异符合预期后再加 `--update-snapshots` 更新基线。保存失败的实际图、差异图及 trace 供定位。[E2E 用例](../../playground/__tests__/e2e/design-system.spec.ts)
+
+按需求的 AC 记录范围、命令、通过或失败及环境限制。[本次验收记录](../features/ai-design-system/verification.md)

@@ -1,5 +1,7 @@
 # 前端与组件规则
 
+页面和组件设计遵循 [Design Tokens](design-tokens.md)、[页面布局](page-patterns.md) 和 [组件选型](component-usage.md)。界面或交互变更按 [验证规则](testing.md) 进行浏览器验收。
+
 ## 页面与组合式逻辑
 
 - 使用目标应用现有的 Vue 单文件组件和 TypeScript 写法。页面逻辑沿用 `<script setup>`，使用现有 Props、Emits 和 API 类型表达契约。新增区域沿用邻近页面的布局、响应式样式及国际化方式。[页面示例](../../apps/web-antd/src/views/dashboard/analytics/index.vue) · [登录页](../../apps/web-antd/src/views/_core/authentication/login.vue) · [样式指南](../src/guide/essentials/styles.md)

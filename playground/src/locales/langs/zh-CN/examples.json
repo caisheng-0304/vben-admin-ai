@@ -1,5 +1,9 @@
 {
   "title": "示例",
+  "designSystem": {
+    "list": "设计规范试点",
+    "form": "新增商品"
+  },
   "modal": {
     "title": "弹窗"
   },
