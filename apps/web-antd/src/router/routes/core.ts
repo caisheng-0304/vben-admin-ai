@@ -1,9 +1,10 @@
 import type { RouteRecordRaw } from 'vue-router';
 
-import { DEFAULT_HOME_PATH, LOGIN_PATH } from '@vben/constants';
+import { LOGIN_PATH } from '@vben/constants';
 
 import { AuthPageLayout } from '#/layouts';
 import { $t } from '#/locales';
+import { APP_HOME_PATH } from '#/router/home';
 import Login from '#/views/_core/authentication/login.vue';
 
 /** 全局404页面 */
@@ -27,7 +28,7 @@ const coreRoutes: RouteRecordRaw[] = [
     },
     name: 'Root',
     path: '/',
-    redirect: DEFAULT_HOME_PATH,
+    redirect: APP_HOME_PATH,
   },
   {
     component: AuthPageLayout,
