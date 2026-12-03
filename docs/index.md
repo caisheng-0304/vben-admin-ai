@@ -10,7 +10,7 @@
 | 功能、示例、源码与现有测试 | [代码地图](wiki/code-map.md) |
 | 路径、命名、类型、工程配置 | [长期约定](wiki/conventions.md) · [原有工程规范指南](src/guide/project/standard.md) |
 | 页面、Vben UI、Ant Design Vue 和组件适配 | [前端与组件规则](rules/frontend.md) · [现有组件手册](src/components/introduction.md) |
-| Design System 与试点 | [Design Tokens](rules/design-tokens.md) · [页面布局](rules/page-patterns.md) · [组件选型](rules/component-usage.md) · [建设计划](features/ai-design-system/plan.md) · [验收记录](features/ai-design-system/verification.md) |
+| Design System 与试点 | [Ant Design 官方原则与项目用法](rules/design-principles.md) · [Design Tokens](rules/design-tokens.md) · [页面布局](rules/page-patterns.md) · [组件选型](rules/component-usage.md) · [建设计划](features/ai-design-system/plan.md) · [验收记录](features/ai-design-system/verification.md) |
 | 界面设计、组件和页面技能 | [frontend-design](../.agents/skills/frontend-design/SKILL.md) · [component-development](../.agents/skills/component-development/SKILL.md) · [page-development](../.agents/skills/page-development/SKILL.md) |
 | 请求、接口类型、错误处理 | [API 规则](rules/api.md) · [现有后端交互指南](src/guide/essentials/server.md) |
 | 路由、菜单、认证、Pinia 和局部状态 | [路由、权限与状态规则](rules/routing-permission.md) · [现有权限指南](src/guide/in-depth/access.md) |
