@@ -17,6 +17,7 @@
 | 单测、E2E、CI 及验证范围 | [测试与验证规则](rules/testing.md) · [现有单测指南](src/guide/project/test.md) |
 | 新功能和缺陷修复 | [feature-dev](../.agents/skills/feature-dev/SKILL.md) · [bug-fix](../.agents/skills/bug-fix/SKILL.md) |
 | PRD 审查与规格草稿 | [prd-review](../.agents/skills/prd-review/SKILL.md) |
+| 把完整 PRD 拆成独立功能需求 | [breakdown-feature-prd 使用教程](guides/breakdown-feature-prd使用教程.md) |
 | 从 PRD 到验收与发布交接 | [delivery-loop 技能和模板](../.agents/skills/delivery-loop/SKILL.md) · [实施计划](features/delivery-loop/plan.md) · [公告示例试跑](features/delivery-loop/verification.md) |
 
 新增长期资料或交付记录时，在本页添加对应入口。Vben 版本历史可查阅 [现有更新日志](src/guide/introduction/changelog.md)。
