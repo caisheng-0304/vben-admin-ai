@@ -14,6 +14,8 @@
 
 用 `按交付流程分析 <PRD路径>` 将需求纳入交付流程，可同时提供补充材料。审查报告和草稿存入 `docs/prd-review/`，正式产物、人工决定及验收证据存入 `docs/features/<FEATURE-ID>/`。已有需求继续维护各自的 `plan.md`。小改动和独立缺陷沿用原流程。
 
+产品答复后，可在规格评审前用 `对 <FEATURE-ID> 按 to-spec 方式更新 SPEC` 汇总已有决定，回填同一份 SPEC 和评审包，并提交候选版本。[使用指令](ai-workflow-guide.md#第二步确认规格) · [执行规则](../.agents/skills/delivery-loop/SKILL.md#to-spec)
+
 开发负责人按顺序使用 `确认规格 <FEATURE-ID>` 和 `批准进入开发 <FEATURE-ID>`。后续会话用 `按交付流程实现 <FEATURE-ID>` 读取状态和版次。必验项获得所需证据后方可提交最终验收。第一版的发布交接以文档记录为准。[技能、模板与入口](../.agents/skills/delivery-loop/SKILL.md) · [实施计划](features/delivery-loop/plan.md)
 
 ## 方案设计
