@@ -12,9 +12,9 @@
 
 ## 2. 确认规格
 
-把产品答复交给 AI。
+需求 ID 是目录名 `workspace-announcements-demo`。在 `docs/features/workspace-announcements-demo/review-packet.md` 的「决策与出处」填上产品结论：只有管理员能导出，后端拒绝普通用户的导出请求；置顶公告优先，组内按发布时间从新到旧；CSV 包含标题和发布时间，空数据时只导出表头。填完后把这份文件发给 AI，话里不用再写需求 ID。
 
-> 继续处理 workspace-announcements-demo。产品确认只有管理员能导出，后端拒绝普通用户的导出请求。置顶公告优先，组内按发布时间从新到旧。CSV 包含标题和发布时间，空数据时只导出表头。请更新 SPEC，列出还没解决的问题，并展示待确认版本。
+> 这份评审包的决策与出处已填好，请按 to-spec 更新 SPEC，列出改动的验收项、剩余待决项和待确认的版本。
 
 开发负责人看过新版 SPEC，确认阻断已解决后，发送 `确认规格 workspace-announcements-demo，我确认的是〈SPEC 版本〉`。
 

@@ -114,22 +114,6 @@ export const employees = [
   { name: '陈禾', status: '离岗' },
 ];
 
-export const dailyLabels = [
-  '11-27',
-  '11-28',
-  '11-29',
-  '11-30',
-  '12-01',
-  '12-02',
-  '12-03',
-];
-export const dailyTaskCounts = [2, 1, 0, 3, 2, 1, 4];
-export const autoRate = 76;
-export const averageMinutes = 18;
-export const dailyMinutes = [20, 16, 22, 15, 18, 19, 18];
-
-export const durationFailed = ref(false);
-
 export const historyGroups = computed(() => {
   const order = ['今天', '昨天', '近 7 天', '更早'] as const;
   return order.map((title) => ({

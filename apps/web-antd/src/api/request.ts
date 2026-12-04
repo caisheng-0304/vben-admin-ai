@@ -20,6 +20,12 @@ import { refreshTokenApi } from './core';
 
 const { apiURL } = useAppConfig(import.meta.env, import.meta.env.PROD);
 
+function isWorkbenchRead(url: unknown) {
+  return (
+    url === '/agent-workbench/statistics' || url === '/agent-workbench/events'
+  );
+}
+
 function createRequestClient(baseURL: string) {
   const client = new RequestClient({
     baseURL,
@@ -97,6 +103,13 @@ function createRequestClient(baseURL: string) {
   // 通用的错误处理,如果没有进入上面的错误处理逻辑，就会进入这里
   client.addResponseInterceptor(
     errorMessageResponseInterceptor((msg: string, error) => {
+      const status = error?.response?.status;
+      if (
+        isWorkbenchRead(error?.config?.url ?? error?.response?.config?.url) &&
+        (!status || status === 408 || status >= 500)
+      ) {
+        return;
+      }
       // 这里可以根据业务进行定制,你可以拿到 error 内的信息进行定制化处理，根据不同的 code 做不同的提示，而不是直接使用 message.error 提示 msg
       // 当前mock接口返回的错误字段是 error 或者 message
       const responseData = error?.response?.data ?? {};
@@ -105,6 +118,22 @@ function createRequestClient(baseURL: string) {
       message.error(errorMessage || msg);
     }),
   );
+
+  client.addResponseInterceptor({
+    rejected: (error) => {
+      const status = error?.response?.status;
+      if (
+        (status === 401 || status === 403) &&
+        isWorkbenchRead(error?.config?.url ?? error?.response?.config?.url)
+      ) {
+        // RequestClient normally unwraps error.response.data.
+        throw Object.assign(new Error(error.response.data?.message), {
+          status,
+        });
+      }
+      return Promise.reject(error);
+    },
+  });
 
   return client;
 }

@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能体工作台预览</title>
+    <style>
+      :root {
+        --background: #f5f7fa;
+        --surface: #fff;
+        --surface-subtle: #f8fafc;
+        --line: #e5e7eb;
+        --line-strong: #d9dee8;
+        --text: #172033;
+        --muted: #778196;
+        --primary: #2f5bda;
+        --primary-soft: #edf2ff;
+        --success: #1e9b63;
+        --success-soft: #eaf8f1;
+        --warning: #c68a20;
+        --warning-soft: #fff6df;
+        --shadow: 0 8px 24px rgb(32 49 84 / 6%);
+
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'PingFang SC',
+          'Hiragino Sans GB',
+          'Microsoft YaHei',
+          sans-serif;
+        font-size: 14px;
+        color: var(--text);
+        background: var(--background);
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        height: 58px;
+        padding: 0 22px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: flex;
+        flex: 0 0 auto;
+        gap: 9px;
+        align-items: center;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+        font-weight: 700;
+        color: white;
+        background: var(--primary);
+        border-radius: 7px;
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 20%);
+      }
+
+      .brand-name {
+        font-weight: 650;
+        letter-spacing: 0.1px;
+        white-space: nowrap;
+      }
+
+      .beta {
+        padding: 2px 6px;
+        font-size: 10px;
+        font-weight: 650;
+        color: #3154b6;
+        background: #e8eeff;
+        border-radius: 4px;
+      }
+
+      .search {
+        position: relative;
+        width: min(330px, 30vw);
+        margin-left: 8px;
+      }
+
+      .search input {
+        width: 100%;
+        height: 32px;
+        padding: 0 12px 0 32px;
+        color: var(--text);
+        background: #f3f5f8;
+        border: 0;
+        border-radius: 6px;
+        outline: 0;
+      }
+
+      .search input:focus {
+        box-shadow: 0 0 0 2px rgb(47 91 218 / 18%);
+      }
+
+      .search-icon {
+        position: absolute;
+        top: 8px;
+        left: 11px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        margin-left: auto;
+      }
+
+      .icon-button {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        color: #62708a;
+        background: transparent;
+        border: 0;
+        border-radius: 6px;
+      }
+
+      .icon-button:hover {
+        color: var(--text);
+        background: #f1f4f8;
+      }
+
+      .notification {
+        position: relative;
+        font-size: 17px;
+      }
+
+      .notification::after {
+        position: absolute;
+        top: 3px;
+        right: 4px;
+        width: 6px;
+        height: 6px;
+        content: '';
+        background: #d64d4d;
+        border: 2px solid white;
+        border-radius: 50%;
+      }
+
+      .user {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+        color: #4e596b;
+        white-space: nowrap;
+      }
+
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+        font-weight: 700;
+        color: white;
+        background: #3b65d2;
+        border-radius: 50%;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        min-height: calc(100vh - 58px);
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 58px);
+        padding: 14px 12px;
+        background: var(--surface);
+        border-right: 1px solid var(--line);
+      }
+
+      .new-task {
+        width: 100%;
+        height: 34px;
+        font-size: 13px;
+        font-weight: 600;
+        color: white;
+        background: var(--primary);
+        border: 0;
+        border-radius: 6px;
+      }
+
+      .new-task:hover {
+        background: #254bc0;
+      }
+
+      .nav {
+        display: grid;
+        gap: 3px;
+        margin-top: 16px;
+      }
+
+      .nav button {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        height: 34px;
+        padding: 0 11px;
+        color: #5e6a80;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-radius: 6px;
+      }
+
+      .nav button:hover,
+      .nav button.active {
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      .nav-icon {
+        width: 16px;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .history {
+        min-height: 0;
+        padding-top: 16px;
+        margin-top: 18px;
+        overflow: auto;
+        border-top: 1px solid var(--line);
+      }
+
+      .history-title {
+        margin: 0 8px 12px;
+        font-size: 11px;
+        color: #8993a5;
+      }
+
+      .history-group {
+        margin: 0 0 15px;
+      }
+
+      .history-group h3 {
+        margin: 0 8px 6px;
+        font-size: 11px;
+        font-weight: 500;
+        color: #9aa4b4;
+      }
+
+      .history-item {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        width: 100%;
+        padding: 5px 8px;
+        font-size: 11px;
+        color: #677287;
+        text-align: left;
+        background: transparent;
+        border: 0;
+      }
+
+      .history-item:hover {
+        color: var(--primary);
+        background: #f5f7fb;
+      }
+
+      .history-item span:first-child {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .history-item time {
+        font-size: 10px;
+        color: #9ea8b7;
+        white-space: nowrap;
+      }
+
+      .main {
+        min-width: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .workspace {
+        max-width: 1480px;
+        min-height: calc(100vh - 58px);
+        padding: 22px 24px 24px;
+        margin: 0 auto;
+      }
+
+      .page-title {
+        margin: 0 0 16px;
+        font-size: 20px;
+        letter-spacing: -0.2px;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 288px;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .center-column {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        min-width: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        box-shadow: 0 1px 1px rgb(32 49 84 / 2%);
+      }
+
+      .metric-card {
+        min-height: 152px;
+        padding: 14px 15px 12px;
+      }
+
+      .metric-head {
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 13px;
+      }
+
+      .metric-head h2 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 500;
+        color: #5d697e;
+      }
+
+      .metric-value {
+        font-size: 18px;
+        font-weight: 700;
+        color: #253047;
+        white-space: nowrap;
+      }
+
+      .metric-value small {
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .employees {
+        display: grid;
+        gap: 8px;
+      }
+
+      .employee {
+        display: flex;
+        gap: 7px;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #46536b;
+      }
+
+      .status {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        font-size: 11px;
+        color: var(--success);
+      }
+
+      .status.off {
+        color: #a4adba;
+      }
+
+      .status::before {
+        width: 5px;
+        height: 5px;
+        content: '';
+        background: currentcolor;
+        border-radius: 50%;
+      }
+
+      .bar-chart {
+        display: flex;
+        gap: 7px;
+        align-items: end;
+        height: 82px;
+        padding: 0 3px 1px;
+        border-bottom: 1px solid #e9edf3;
+      }
+
+      .bar {
+        flex: 1;
+        min-width: 7px;
+        background: #c8d5f3;
+        border-radius: 3px 3px 0 0;
+      }
+
+      .bar:last-child {
+        background: var(--primary);
+      }
+
+      .gauge-wrap {
+        display: flex;
+        justify-content: center;
+        padding-top: 4px;
+      }
+
+      .gauge {
+        position: relative;
+        width: 94px;
+        height: 51px;
+        overflow: hidden;
+      }
+
+      .gauge::before {
+        position: absolute;
+        inset: 0;
+        content: '';
+        border: 5px solid #dfe7fb;
+        border-bottom: 0;
+        border-radius: 100px 100px 0 0;
+      }
+
+      .gauge::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        border: 5px solid var(--primary);
+        border-right-color: transparent;
+        border-bottom: 0;
+        border-radius: 100px 100px 0 0;
+        transform: rotate(28deg);
+        transform-origin: 50% 100%;
+      }
+
+      .gauge-label {
+        position: absolute;
+        inset: 27px 0 0;
+        z-index: 1;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--primary);
+        text-align: center;
+      }
+
+      .line-chart {
+        position: relative;
+        height: 82px;
+        overflow: hidden;
+      }
+
+      .line-chart svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .line-chart path {
+        fill: none;
+        stroke: var(--primary);
+        stroke-width: 2;
+      }
+
+      .line-chart circle {
+        fill: var(--primary);
+      }
+
+      .todo-panel {
+        display: flex;
+        flex-direction: column;
+        min-height: 370px;
+        padding: 15px;
+      }
+
+      .section-head {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .count {
+        min-width: 23px;
+        padding: 2px 7px;
+        font-size: 11px;
+        color: #52617a;
+        text-align: center;
+        background: #f0f3f7;
+        border-radius: 10px;
+      }
+
+      .todo-list {
+        display: grid;
+        gap: 8px;
+        min-height: 0;
+        overflow: auto;
+      }
+
+      .todo {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 10px;
+        background: #fff;
+        border: 1px solid #edf0f4;
+        border-radius: 6px;
+      }
+
+      .todo:hover {
+        background: #fcfdff;
+        border-color: #dce4f7;
+      }
+
+      .todo-main {
+        min-width: 0;
+      }
+
+      .todo-type {
+        margin: 0 0 5px;
+        font-size: 12px;
+        font-weight: 650;
+        color: #364257;
+      }
+
+      .todo-description {
+        margin: 0;
+        overflow: hidden;
+        font-size: 12px;
+        color: #768196;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .todo-actions {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 7px;
+        align-items: end;
+      }
+
+      .todo-wait {
+        font-size: 10px;
+        color: #a1aaba;
+      }
+
+      .link-button {
+        padding: 0;
+        font-size: 12px;
+        color: var(--primary);
+        background: transparent;
+        border: 0;
+      }
+
+      .link-button:hover {
+        text-decoration: underline;
+      }
+
+      .footer-note {
+        display: grid;
+        gap: 3px;
+        font-size: 11px;
+        color: #a1aaba;
+      }
+
+      .footer-note p {
+        margin: 0;
+      }
+
+      .event-panel {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 124px);
+        min-height: 520px;
+        padding: 15px 14px 12px;
+      }
+
+      .event-head {
+        margin-bottom: 4px;
+      }
+
+      .event-heading {
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+      }
+
+      .event-heading h2 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .event-day {
+        font-size: 10px;
+        color: #a1aaba;
+      }
+
+      .live {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        font-size: 10px;
+        color: var(--success);
+        white-space: nowrap;
+      }
+
+      .live::before {
+        width: 6px;
+        height: 6px;
+        content: '';
+        background: var(--success);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px var(--success-soft);
+      }
+
+      .event-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        min-height: 24px;
+      }
+
+      .latest-button {
+        display: none;
+        padding: 2px 0;
+        font-size: 11px;
+        color: var(--primary);
+        background: transparent;
+        border: 0;
+      }
+
+      .latest-button.visible {
+        display: block;
+      }
+
+      .event-list {
+        flex: 1;
+        min-height: 0;
+        padding: 4px 2px 0 11px;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+
+      .event {
+        position: relative;
+        display: grid;
+        grid-template-columns: 15px minmax(0, 1fr);
+        gap: 9px;
+        padding: 0 0 17px;
+      }
+
+      .event:last-child {
+        padding-bottom: 5px;
+      }
+
+      .event-rail {
+        position: relative;
+      }
+
+      .event-rail::before {
+        position: absolute;
+        top: 8px;
+        bottom: -17px;
+        left: 5px;
+        width: 1px;
+        content: '';
+        background: #dce4f1;
+      }
+
+      .event:last-child .event-rail::before {
+        display: none;
+      }
+
+      .event-dot {
+        position: absolute;
+        top: 4px;
+        left: 1px;
+        z-index: 1;
+        width: 9px;
+        height: 9px;
+        background: var(--surface);
+        border: 2px solid var(--primary);
+        border-radius: 50%;
+      }
+
+      .event-meta {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        justify-content: space-between;
+        min-width: 0;
+      }
+
+      .event-tag {
+        max-width: 92px;
+        padding: 2px 5px;
+        overflow: hidden;
+        font-size: 10px;
+        color: #4f638f;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        background: #eef3ff;
+        border-radius: 3px;
+      }
+
+      .event time {
+        font-size: 9px;
+        color: #9ba6b7;
+        white-space: nowrap;
+      }
+
+      .event-title {
+        margin: 6px 0 3px;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.35;
+        color: #39455b;
+      }
+
+      .event-summary {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.55;
+        color: #788398;
+      }
+
+      .state-box {
+        padding: 11px 12px;
+        margin-top: 18px;
+        font-size: 11px;
+        line-height: 1.5;
+        color: #69758a;
+        background: #f8fafc;
+        border-radius: 6px;
+      }
+
+      .state-box.error {
+        color: #a15c58;
+        background: #fff5f4;
+      }
+
+      .empty {
+        padding: 40px 10px;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 22px;
+        max-width: min(320px, calc(100vw - 48px));
+        padding: 10px 13px;
+        font-size: 12px;
+        color: #506078;
+        pointer-events: none;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        transition: 0.2s ease;
+        transform: translateY(8px);
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .mobile-menu-button {
+        display: none;
+      }
+
+      .mobile-drawer {
+        display: none;
+      }
+
+      @media (max-width: 1199px) {
+        .shell {
+          grid-template-columns: 208px minmax(0, 1fr);
+        }
+
+        .workspace {
+          padding: 18px;
+        }
+
+        .content-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .event-panel {
+          height: 470px;
+          min-height: 0;
+        }
+
+        .event-list {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 18px;
+        }
+
+        .event-rail::before {
+          bottom: -17px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .topbar {
+          gap: 8px;
+          height: 54px;
+          padding: 0 12px;
+        }
+
+        .mobile-menu-button {
+          display: grid;
+        }
+
+        .brand-name,
+        .beta,
+        .user-name {
+          display: none;
+        }
+
+        .search {
+          flex: 1;
+          width: auto;
+          margin-left: 0;
+        }
+
+        .search input {
+          height: 30px;
+        }
+
+        .shell {
+          display: block;
+          min-height: calc(100vh - 54px);
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        .workspace {
+          min-height: calc(100vh - 54px);
+          padding: 17px 13px 24px;
+        }
+
+        .page-title {
+          margin-bottom: 13px;
+          font-size: 18px;
+        }
+
+        .metric-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+
+        .metric-card {
+          min-height: 140px;
+          padding: 12px;
+        }
+
+        .metric-head {
+          margin-bottom: 10px;
+        }
+
+        .todo-panel {
+          min-height: 0;
+          padding: 13px;
+        }
+
+        .todo {
+          flex-direction: column;
+          gap: 9px;
+          align-items: flex-start;
+          padding: 12px 9px;
+        }
+
+        .todo-description {
+          white-space: normal;
+        }
+
+        .todo-actions {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+        }
+
+        .event-panel {
+          height: auto;
+          min-height: 470px;
+          padding: 13px;
+        }
+
+        .event-list {
+          display: block;
+        }
+
+        .top-actions {
+          gap: 2px;
+        }
+
+        .notification {
+          font-size: 16px;
+        }
+
+        .mobile-drawer {
+          position: fixed;
+          inset: 0;
+          z-index: 40;
+          display: none;
+          background: rgb(19 28 44 / 28%);
+        }
+
+        .mobile-drawer.open {
+          display: block;
+        }
+
+        .drawer-content {
+          width: min(280px, 84vw);
+          height: 100%;
+          padding: 16px 13px;
+          background: white;
+          box-shadow: 10px 0 25px rgb(25 38 64 / 12%);
+        }
+
+        .drawer-close {
+          float: right;
+          width: 28px;
+          height: 28px;
+          font-size: 18px;
+          color: var(--muted);
+          background: transparent;
+          border: 0;
+        }
+
+        .drawer-content .history {
+          max-height: calc(100vh - 135px);
+        }
+      }
+
+      @media (max-width: 420px) {
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .search input {
+          padding-right: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <button
+          class="icon-button mobile-menu-button"
+          aria-label="打开导航"
+          id="open-nav"
+        >
+          ☰
+        </button>
+        <div class="brand">
+          <div class="brand-mark">▣</div>
+          <span class="brand-name">智能体工作台</span
+          ><span class="beta">Beta</span>
+        </div>
+        <label class="search"
+          ><span class="search-icon">⌕</span
+          ><input id="search" type="search" placeholder="搜索任务、资料、产物"
+        /></label>
+        <div class="top-actions">
+          <button class="icon-button notification" aria-label="通知">♧</button>
+          <div class="user">
+            <span class="avatar">运</span
+            ><span class="user-name">运营管理员</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="shell">
+        <aside class="sidebar">
+          <button class="new-task" id="new-task">＋ 新建任务</button>
+          <nav class="nav" aria-label="主导航">
+            <button class="active">
+              <span class="nav-icon">▦</span>工作台
+            </button>
+            <button><span class="nav-icon">♙</span>数字员工</button>
+            <button><span class="nav-icon">⌘</span>技能库</button>
+            <button><span class="nav-icon">□</span>资料库</button>
+          </nav>
+          <div class="history" id="desktop-history"></div>
+        </aside>
+
+        <main class="main">
+          <div class="workspace">
+            <h1 class="page-title">工作台</h1>
+            <div class="content-grid">
+              <section class="center-column" id="center-column">
+                <div class="metric-grid">
+                  <article class="card metric-card">
+                    <div class="metric-head">
+                      <h2>数字员工</h2>
+                      <span class="metric-value">2<small>/3</small></span>
+                    </div>
+                    <div class="employees">
+                      <div class="employee">
+                        <span>林夏</span><span class="status">在岗</span>
+                      </div>
+                      <div class="employee">
+                        <span>周宁</span><span class="status">在岗</span>
+                      </div>
+                      <div class="employee">
+                        <span>陈禾</span><span class="status off">离岗</span>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="card metric-card">
+                    <div class="metric-head">
+                      <h2>近 7 日任务</h2>
+                      <span class="metric-value">13</span>
+                    </div>
+                    <div class="bar-chart" aria-label="近7日任务趋势">
+                      <i class="bar" style="height: 43%"></i
+                      ><i class="bar" style="height: 28%"></i
+                      ><i class="bar" style="height: 18%"></i
+                      ><i class="bar" style="height: 74%"></i
+                      ><i class="bar" style="height: 52%"></i
+                      ><i class="bar" style="height: 38%"></i
+                      ><i class="bar" style="height: 92%"></i>
+                    </div>
+                  </article>
+                  <article class="card metric-card">
+                    <div class="metric-head">
+                      <h2>自动率</h2>
+                      <span class="metric-value">76<small>%</small></span>
+                    </div>
+                    <div class="gauge-wrap">
+                      <div class="gauge">
+                        <span class="gauge-label">76%</span>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="card metric-card">
+                    <div class="metric-head">
+                      <h2>平均耗时</h2>
+                      <span class="metric-value">18<small>分钟</small></span>
+                    </div>
+                    <div class="line-chart">
+                      <svg
+                        viewBox="0 0 220 82"
+                        preserveAspectRatio="none"
+                        aria-label="平均耗时趋势"
+                      >
+                        <path
+                          d="M0 20 L35 28 L70 38 L108 47 L145 56 L180 61 L220 50"
+                        />
+                        <circle cx="220" cy="50" r="3" />
+                      </svg>
+                    </div>
+                  </article>
+                </div>
+
+                <section class="card todo-panel">
+                  <div class="section-head">
+                    <h2>待办事项</h2>
+                    <span class="count" id="todo-count">4</span>
+                  </div>
+                  <div class="todo-list" id="todo-list"></div>
+                </section>
+                <footer class="footer-note">
+                  <p>原型版本 v0.1</p>
+                  <p>以下内容为演示数据</p>
+                </footer>
+              </section>
+
+              <aside class="card event-panel" aria-label="AI事件流">
+                <div class="section-head event-head">
+                  <div class="event-heading">
+                    <h2>AI 事件流</h2>
+                    <span class="event-day">今日</span>
+                  </div>
+                  <span class="live">实时运行中</span>
+                </div>
+                <div class="event-toolbar">
+                  <button class="latest-button" id="latest">回到最新</button>
+                </div>
+                <div class="event-list" id="event-list"></div>
+              </aside>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <aside class="drawer-content">
+        <button class="drawer-close" id="close-nav" aria-label="关闭导航">
+          ×</button
+        ><button class="new-task" id="mobile-new-task">＋ 新建任务</button>
+        <nav class="nav" aria-label="移动主导航">
+          <button class="active"><span class="nav-icon">▦</span>工作台</button
+          ><button><span class="nav-icon">♙</span>数字员工</button
+          ><button><span class="nav-icon">⌘</span>技能库</button
+          ><button><span class="nav-icon">□</span>资料库</button>
+        </nav>
+        <div class="history" id="mobile-history"></div>
+      </aside>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const todos = [
+        [
+          '低效派单',
+          '电站 A 的 1#逆变器 PV1、PV2 组串发生低效预警，请确认是否派单？',
+          '等待 26 分钟',
+        ],
+        [
+          '低效复核',
+          '电站 B 的 3#逆变器 PV5 低效工单已完成，工单状态为待验收。',
+          '等待 18 分钟',
+        ],
+        [
+          '低效派单',
+          '电站 C 的逆变器 PV9 组串发生低效预警，请确认是否派单？',
+          '等待 9 分钟',
+        ],
+        [
+          '低效承接',
+          '电站 D 的 2#逆变器 PV3 低效工单已完成，现场已完成组件清洁。',
+          '等待 6 分钟',
+        ],
+      ];
+      const taskHistory = [
+        [
+          '今天',
+          [
+            '整理周报并同步给数字员工的超长任务名称需要省略',
+            '今天的演示任务 2',
+            '今天的演示任务 3',
+            '今天的演示任务 4',
+          ],
+        ],
+        ['昨天', ['昨日巡检']],
+        ['近 7 天', ['技能同步']],
+        ['更早', ['归档资料']],
+      ];
+      const events = [
+        [
+          '低效复核',
+          '工单状态跟踪',
+          '电站 B 低效工单 GD-2026-1188 处理完成，状态变更为待验收，已触发复核。',
+          '11-24 17:18',
+        ],
+        [
+          '低效复核',
+          '低效工单续完成',
+          '电站 A 工单复核完成，审核结果已更新，平台回执恢复正常。',
+          '11-24 17:17',
+        ],
+        [
+          '低效复核',
+          '工单状态跟踪',
+          '电站 B 低效工单 GD-2026-1188 处理完成，状态变更为待验收。',
+          '11-24 17:16',
+        ],
+        [
+          '低效派单',
+          '低效预警自动研判',
+          '电站 B 的 7#逆变器 PV2 预警复核为时序层异常，无需派单，已归档。',
+          '11-24 17:15',
+        ],
+        [
+          '低效复核',
+          '自动验收',
+          '白名单中的 5 台设备异常已完成，无需人工干预。',
+          '11-24 17:14',
+        ],
+        [
+          '低效派单',
+          '组件低效预警（首次）',
+          '电站 H 的 3#逆变器 PV1、PV4 组串发生低效预警，已生成待处理事项。',
+          '11-24 17:13',
+        ],
+        [
+          '低效派单',
+          '低效预警自动研判',
+          '电站 B 的 7#逆变器 PV2 预警复核为时序层异常，无需派单，已归档。',
+          '11-24 17:12',
+        ],
+        [
+          '低效派单',
+          '低效预警自动研判',
+          '电站 B 的 7#逆变器 PV2 预警复核为时序层异常，无需派单。',
+          '11-24 17:11',
+        ],
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      function showToast(message) {
+        const toast = $('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(
+          () => toast.classList.remove('show'),
+          2200,
+        );
+      }
+      function renderHistory(target) {
+        target.innerHTML = taskHistory
+          .map(
+            ([group, items]) =>
+              `<section class="history-group"><h3>${group}</h3>${items.map((name, index) => `<button class="history-item" data-name="${name}"><span>${name}</span><time>${index === 0 ? '11-24 09:12' : '14:20'}</time></button>`).join('')}</section>`,
+          )
+          .join('');
+        target
+          .querySelectorAll('.history-item')
+          .forEach((button) =>
+            button.addEventListener('click', () =>
+              showToast(`打开任务：${button.dataset.name}`),
+            ),
+          );
+      }
+      function renderTodos() {
+        $('todo-list').innerHTML = todos
+          .map(
+            (todo, index) =>
+              `<article class="todo"><div class="todo-main"><p class="todo-type">${todo[0]}</p><p class="todo-description">${todo[1]}</p></div><div class="todo-actions"><span class="todo-wait">◷ ${todo[2]}</span><button class="link-button" data-todo="${index}">去处理 →</button></div></article>`,
+          )
+          .join('');
+        $('todo-count').textContent = todos.length;
+        $('todo-list')
+          .querySelectorAll('[data-todo]')
+          .forEach((button) =>
+            button.addEventListener('click', () =>
+              showToast('已打开待办处理抽屉（预览）'),
+            ),
+          );
+      }
+      function renderEvents() {
+        $('event-list').innerHTML = events
+          .map(
+            (event) =>
+              `<article class="event"><div class="event-rail"><span class="event-dot"></span></div><div><div class="event-meta"><span class="event-tag">${event[0]}</span><time>${event[3]}</time></div><h3 class="event-title">${event[1]}</h3><p class="event-summary">${event[2]}</p></div></article>`,
+          )
+          .join('');
+      }
+      renderHistory($('desktop-history'));
+      renderHistory($('mobile-history'));
+      renderTodos();
+      renderEvents();
+
+      $('search').addEventListener('input', (event) => {
+        const keyword = event.target.value.trim().toLowerCase();
+        document.querySelectorAll('.todo, .event').forEach((item) => {
+          item.style.opacity =
+            !keyword || item.textContent.toLowerCase().includes(keyword)
+              ? '1'
+              : '.22';
+        });
+      });
+      $('new-task').addEventListener('click', () =>
+        showToast('新建任务抽屉（预览）'),
+      );
+      $('mobile-new-task').addEventListener('click', () =>
+        showToast('新建任务抽屉（预览）'),
+      );
+      $('open-nav').addEventListener('click', () =>
+        $('mobile-drawer').classList.add('open'),
+      );
+      $('close-nav').addEventListener('click', () =>
+        $('mobile-drawer').classList.remove('open'),
+      );
+      $('mobile-drawer').addEventListener('click', (event) => {
+        if (event.target === $('mobile-drawer'))
+          $('mobile-drawer').classList.remove('open');
+      });
+      const eventList = $('event-list');
+      const latest = $('latest');
+      let userScrolled = false;
+      eventList.addEventListener('scroll', () => {
+        userScrolled = eventList.scrollTop > 8;
+        latest.classList.toggle('visible', userScrolled);
+      });
+      latest.addEventListener('click', () => {
+        eventList.scrollTo({ top: 0, behavior: 'smooth' });
+        userScrolled = false;
+        latest.classList.remove('visible');
+      });
+    </script>
+  </body>
+</html>
